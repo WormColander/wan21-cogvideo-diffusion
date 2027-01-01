@@ -1,0 +1,13 @@
+{
+  "name": "@wormcolander/wan21-cogvideo-diffusion",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (wan-2-1-video-gen, cogvideox-inference, comfyui-video-workflow, ai-video-gen-kit, video).",
+  "scripts": {
+    "postinstall": "node skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json",
+    "prepare": "node skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json",
+    "check": "node skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json",
+    "test": "node skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json"
+  }
+}
