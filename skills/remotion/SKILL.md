@@ -16,10 +16,10 @@ Production Remotion programmatic video engineering covering deterministic frame-
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-remotion.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/remotion/scripts/check-remotion.mjs --json || node "$HOME/.agents/skills/remotion/scripts/check-remotion.mjs" --json || node "%USERPROFILE%/.agents/skills/remotion/scripts/check-remotion.mjs" --json || node .claude/skills/remotion/scripts/check-remotion.mjs --json || node .cursor/skills/remotion/scripts/check-remotion.mjs --json
+node .agents/skills/remotion/scripts/check-remotion.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/remotion/scripts/check-remotion.mjs`, `.claude/skills/remotion/scripts/check-remotion.mjs`, `.cursor/skills/remotion/scripts/check-remotion.mjs` and global `-g` installs at `~/.agents/skills/remotion/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/remotion/scripts/check-remotion.mjs --json` or `node .cursor/skills/remotion/scripts/check-remotion.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-remotion.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

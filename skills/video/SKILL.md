@@ -16,10 +16,10 @@ Production FFmpeg video transcoding and streaming packaging covering GOP-aligned
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-video.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/video/scripts/check-video.mjs --json || node "$HOME/.agents/skills/video/scripts/check-video.mjs" --json || node "%USERPROFILE%/.agents/skills/video/scripts/check-video.mjs" --json || node .claude/skills/video/scripts/check-video.mjs --json || node .cursor/skills/video/scripts/check-video.mjs --json
+node .agents/skills/video/scripts/check-video.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/video/scripts/check-video.mjs`, `.claude/skills/video/scripts/check-video.mjs`, `.cursor/skills/video/scripts/check-video.mjs` and global `-g` installs at `~/.agents/skills/video/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/video/scripts/check-video.mjs --json` or `node .cursor/skills/video/scripts/check-video.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-video.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

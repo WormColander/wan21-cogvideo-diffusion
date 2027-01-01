@@ -16,10 +16,10 @@ Production UI and motion-graphics animation engineering enforcing compositor-onl
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-animation.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/animation/scripts/check-animation.mjs --json || node "$HOME/.agents/skills/animation/scripts/check-animation.mjs" --json || node "%USERPROFILE%/.agents/skills/animation/scripts/check-animation.mjs" --json || node .claude/skills/animation/scripts/check-animation.mjs --json || node .cursor/skills/animation/scripts/check-animation.mjs --json
+node .agents/skills/animation/scripts/check-animation.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/animation/scripts/check-animation.mjs`, `.claude/skills/animation/scripts/check-animation.mjs`, `.cursor/skills/animation/scripts/check-animation.mjs` and global `-g` installs at `~/.agents/skills/animation/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/animation/scripts/check-animation.mjs --json` or `node .cursor/skills/animation/scripts/check-animation.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-animation.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

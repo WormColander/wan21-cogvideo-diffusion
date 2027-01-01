@@ -16,10 +16,10 @@ Production CogVideoX text-to-video and image-to-video inference engineering cove
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cogvideox-inference.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json || node "$HOME/.agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs" --json || node "%USERPROFILE%/.agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs" --json || node .claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json || node .cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json
+node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`, `.claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`, `.cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs` and global `-g` installs at `~/.agents/skills/cogvideox-inference/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json` or `node .cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cogvideox-inference.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
