@@ -11,6 +11,16 @@ metadata:
 
 Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, physics-calibrated `linear()` spring curves, scroll-driven timelines, and reduced-motion accessibility.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-animation.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/animation/scripts/check-animation.mjs --json || node "$HOME/.agents/skills/animation/scripts/check-animation.mjs" --json || node "%USERPROFILE%/.agents/skills/animation/scripts/check-animation.mjs" --json || node .claude/skills/animation/scripts/check-animation.mjs --json || node .cursor/skills/animation/scripts/check-animation.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/animation/scripts/check-animation.mjs`, `.claude/skills/animation/scripts/check-animation.mjs`, `.cursor/skills/animation/scripts/check-animation.mjs` and global `-g` installs at `~/.agents/skills/animation/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Authoring physics-calibrated CSS `linear()` spring easing curves and typed `@property` motion variables
 - Implementing scroll-driven reveal animations with `animation-timeline: view()` and graceful feature queries
 - Enforcing `prefers-reduced-motion: reduce` safety fallbacks across all interactive UI motion tokens
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-animation.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/animation/scripts/check-animation.mjs --json || node .claude/skills/animation/scripts/check-animation.mjs --json || node .cursor/skills/animation/scripts/check-animation.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/animation/scripts/check-animation.mjs`, `.claude/skills/animation/scripts/check-animation.mjs`, or `.cursor/skills/animation/scripts/check-animation.mjs`.)*
 
 ## Architecture & Implementation Rules
 

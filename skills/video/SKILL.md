@@ -11,6 +11,16 @@ metadata:
 
 Production FFmpeg video transcoding and streaming packaging covering GOP-aligned ABR ladders, explicit BT.709 color-space signaling, EBU R128 loudness normalization, and fragmented MP4 HLS output.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-video.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/video/scripts/check-video.mjs --json || node "$HOME/.agents/skills/video/scripts/check-video.mjs" --json || node "%USERPROFILE%/.agents/skills/video/scripts/check-video.mjs" --json || node .claude/skills/video/scripts/check-video.mjs --json || node .cursor/skills/video/scripts/check-video.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/video/scripts/check-video.mjs`, `.claude/skills/video/scripts/check-video.mjs`, `.cursor/skills/video/scripts/check-video.mjs` and global `-g` installs at `~/.agents/skills/video/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Preventing color shift and washed-out gamma across browsers by tagging BT.709 primaries, transfer, and matrix
 - Normalizing dialogue and video audio tracks to broadcast/web loudness targets with FFmpeg `loudnorm`
 - Packaging CMAF fragmented MP4 (`fmp4`) HLS playlists safely with `ffprobe` preflight validation and atomic publishes
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-video.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/video/scripts/check-video.mjs --json || node .claude/skills/video/scripts/check-video.mjs --json || node .cursor/skills/video/scripts/check-video.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/video/scripts/check-video.mjs`, `.claude/skills/video/scripts/check-video.mjs`, or `.cursor/skills/video/scripts/check-video.mjs`.)*
 
 ## Architecture & Implementation Rules
 

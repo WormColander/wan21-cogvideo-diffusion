@@ -11,6 +11,16 @@ metadata:
 
 Production 16:9-to-9:16 vertical video reframing for YouTube Shorts, Reels, and TikTok covering hysteresis-smoothed active-speaker tracking, velocity-clamped panning, even-pixel crop bounds, and UI safe zones.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-youtube-shorts-crop.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json || node "$HOME/.agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs" --json || node "%USERPROFILE%/.agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs" --json || node .claude/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json || node .cursor/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs`, `.claude/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs`, `.cursor/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs` and global `-g` installs at `~/.agents/skills/youtube-shorts-crop/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating nauseating camera jitter in face-tracking crop pipelines via EMA smoothing and deadband hysteresis
 - Computing hard-cut pan jumps vs smooth pan trajectories when active speakers switch across opposite sides of frame
 - Ensuring captions and subject framing stay clear of YouTube Shorts right-rail buttons and bottom metadata chrome
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-youtube-shorts-crop.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json || node .claude/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json || node .cursor/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs`, `.claude/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs`, or `.cursor/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs`.)*
 
 ## Architecture & Implementation Rules
 

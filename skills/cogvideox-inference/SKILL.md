@@ -11,6 +11,16 @@ metadata:
 
 Production CogVideoX text-to-video and image-to-video inference engineering covering `4k + 1` frame-count invariants, `bfloat16` precision, `CogVideoXDPMScheduler`, 3D-VAE tiling/slicing, and deterministic CUDA teardown.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cogvideox-inference.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json || node "$HOME/.agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs" --json || node "%USERPROFILE%/.agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs" --json || node .claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json || node .cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`, `.claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`, `.cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs` and global `-g` installs at `~/.agents/skills/cogvideox-inference/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Enforcing CogVideoX 3D-VAE temporal compression constraints (`num_frames = 4k + 1`, e.g. 49 frames at 8 fps)
 - Eliminating CUDA OOM errors on 16-24 GB GPUs with `enable_model_cpu_offload`, `vae.enable_slicing()`, and `vae.enable_tiling()`
 - Building deterministic, seeded inference workers with atomic MP4 writes and strict GPU memory cleanup
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cogvideox-inference.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json || node .claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json || node .cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`, `.claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`, or `.cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`.)*
 
 ## Architecture & Implementation Rules
 

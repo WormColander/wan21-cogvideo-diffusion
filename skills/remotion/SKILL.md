@@ -11,6 +11,16 @@ metadata:
 
 Production Remotion programmatic video engineering covering deterministic frame-driven motion, clamped spring interpolation, dynamic `calculateMetadata` duration sizing, and zero-flicker asset preloading.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-remotion.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/remotion/scripts/check-remotion.mjs --json || node "$HOME/.agents/skills/remotion/scripts/check-remotion.mjs" --json || node "%USERPROFILE%/.agents/skills/remotion/scripts/check-remotion.mjs" --json || node .claude/skills/remotion/scripts/check-remotion.mjs --json || node .cursor/skills/remotion/scripts/check-remotion.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/remotion/scripts/check-remotion.mjs`, `.claude/skills/remotion/scripts/check-remotion.mjs`, `.cursor/skills/remotion/scripts/check-remotion.mjs` and global `-g` installs at `~/.agents/skills/remotion/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Authoring dynamic-length compositions using `calculateMetadata` and typed `inputProps` contracts
 - Eliminating render flicker caused by CSS transitions, `setTimeout`, or unawaited font and media loads
 - Rendering headless Chromium/FFmpeg MP4 outputs with audio-synced `<Sequence>` timelines and safe margins
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-remotion.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/remotion/scripts/check-remotion.mjs --json || node .claude/skills/remotion/scripts/check-remotion.mjs --json || node .cursor/skills/remotion/scripts/check-remotion.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/remotion/scripts/check-remotion.mjs`, `.claude/skills/remotion/scripts/check-remotion.mjs`, or `.cursor/skills/remotion/scripts/check-remotion.mjs`.)*
 
 ## Architecture & Implementation Rules
 
