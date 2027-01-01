@@ -4,7 +4,7 @@ description: "Production automatic speech captioning using Faster-Whisper Silero
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"
-  version: "1.6.4"
+  version: "2.4.0"
 ---
 
 # Whisper Auto Captions
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Preventing Whisper silence hallucinations using Silero `vad_filter=True` and minimum speech duration thresholds
 - Formatting word-level timestamps into styled Advanced SubStation Alpha (`.ass`) files with karaoke highlight tags
 - Enforcing mobile-readable caption line lengths, monotonic non-overlapping timings, and ASS escape hygiene
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-whisper-auto-captions.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json || node .claude/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json || node .cursor/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs`, `.claude/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs`, or `.cursor/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -4,7 +4,7 @@ description: "Production UI and motion-graphics animation engineering enforcing 
 license: MIT
 metadata:
   category: "Motion And Animation"
-  version: "1.6.4"
+  version: "2.4.0"
 ---
 
 # Animation
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Authoring physics-calibrated CSS `linear()` spring easing curves and typed `@property` motion variables
 - Implementing scroll-driven reveal animations with `animation-timeline: view()` and graceful feature queries
 - Enforcing `prefers-reduced-motion: reduce` safety fallbacks across all interactive UI motion tokens
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-animation.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/animation/scripts/check-animation.mjs --json || node .claude/skills/animation/scripts/check-animation.mjs --json || node .cursor/skills/animation/scripts/check-animation.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/animation/scripts/check-animation.mjs`, `.claude/skills/animation/scripts/check-animation.mjs`, or `.cursor/skills/animation/scripts/check-animation.mjs`.)*
 
 ## Architecture & Implementation Rules
 

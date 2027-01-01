@@ -4,7 +4,7 @@ description: "Production Remotion programmatic video engineering covering determ
 license: MIT
 metadata:
   category: "Programmatic Video Rendering"
-  version: "1.6.4"
+  version: "2.4.0"
 ---
 
 # Remotion
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Authoring dynamic-length compositions using `calculateMetadata` and typed `inputProps` contracts
 - Eliminating render flicker caused by CSS transitions, `setTimeout`, or unawaited font and media loads
 - Rendering headless Chromium/FFmpeg MP4 outputs with audio-synced `<Sequence>` timelines and safe margins
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-remotion.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/remotion/scripts/check-remotion.mjs --json || node .claude/skills/remotion/scripts/check-remotion.mjs --json || node .cursor/skills/remotion/scripts/check-remotion.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/remotion/scripts/check-remotion.mjs`, `.claude/skills/remotion/scripts/check-remotion.mjs`, or `.cursor/skills/remotion/scripts/check-remotion.mjs`.)*
 
 ## Architecture & Implementation Rules
 
