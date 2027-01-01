@@ -4,6 +4,7 @@
 // Repository Baseline Suite: WormColander/wan21-cogvideo-diffusion (edition 99ac8147d7f0)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "whisper-auto-captions";
 const SKILL_TITLE = "Whisper Auto Captions";

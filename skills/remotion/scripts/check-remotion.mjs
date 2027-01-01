@@ -4,6 +4,7 @@
 // Repository Baseline Suite: WormColander/wan21-cogvideo-diffusion (edition d6eb51b55749)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "remotion";
 const SKILL_TITLE = "Remotion";

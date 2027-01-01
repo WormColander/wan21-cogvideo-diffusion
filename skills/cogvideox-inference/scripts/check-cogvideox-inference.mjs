@@ -4,6 +4,7 @@
 // Repository Baseline Suite: WormColander/wan21-cogvideo-diffusion (edition e95b93e5a732)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cogvideox-inference";
 const SKILL_TITLE = "CogVideoX Inference";

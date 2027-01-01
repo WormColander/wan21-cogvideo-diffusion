@@ -4,6 +4,7 @@
 // Repository Baseline Suite: WormColander/wan21-cogvideo-diffusion (edition 7f10446dd972)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "wan-2-1-video-gen";
 const SKILL_TITLE = "Wan 2.1 Video Gen";

@@ -4,6 +4,7 @@
 // Repository Baseline Suite: WormColander/wan21-cogvideo-diffusion (edition 31f80219aca0)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "video";
 const SKILL_TITLE = "Video";
