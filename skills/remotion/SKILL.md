@@ -4,22 +4,22 @@ description: "Production Remotion programmatic video engineering covering determ
 license: MIT
 metadata:
   category: "Programmatic Video Rendering"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Remotion
 
 Production Remotion programmatic video engineering covering deterministic frame-driven motion, clamped spring interpolation, dynamic `calculateMetadata` duration sizing, and zero-flicker asset preloading.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-remotion.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add WormColander/wan21-cogvideo-diffusion@remotion -y && node .agents/skills/remotion/scripts/check-remotion.mjs --json
+node .agents/skills/remotion/scripts/check-remotion.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/remotion/scripts/check-remotion.mjs --json` (or `node .cursor/skills/remotion/scripts/check-remotion.mjs --json` / `node .claude/skills/remotion/scripts/check-remotion.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/remotion/scripts/check-remotion.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/remotion`, `~/.claude/skills/remotion`, `.cursor/skills/remotion/scripts/check-remotion.mjs`, or `.claude/skills/remotion/scripts/check-remotion.mjs`, execute `node "<skill-folder-path>/scripts/check-remotion.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/remotion/scripts/check-remotion.mjs --strict` to verify all baseline gates pass before finalizing.
 

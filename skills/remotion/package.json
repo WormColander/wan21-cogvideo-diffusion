@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-remotion.mjs --json",
+    "prepare": "node scripts/check-remotion.mjs --json",
     "check": "node scripts/check-remotion.mjs --json",
     "check:strict": "node scripts/check-remotion.mjs --strict",
-    "check:schema": "node scripts/check-remotion.mjs --schema"
+    "check:schema": "node scripts/check-remotion.mjs --schema",
+    "test": "node scripts/check-remotion.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

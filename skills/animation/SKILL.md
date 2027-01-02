@@ -4,22 +4,22 @@ description: "Production UI and motion-graphics animation engineering enforcing 
 license: MIT
 metadata:
   category: "Motion And Animation"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Animation
 
 Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, physics-calibrated `linear()` spring curves, scroll-driven timelines, and reduced-motion accessibility.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-animation.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add WormColander/wan21-cogvideo-diffusion@animation -y && node .agents/skills/animation/scripts/check-animation.mjs --json
+node .agents/skills/animation/scripts/check-animation.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/animation/scripts/check-animation.mjs --json` (or `node .cursor/skills/animation/scripts/check-animation.mjs --json` / `node .claude/skills/animation/scripts/check-animation.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/animation/scripts/check-animation.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/animation`, `~/.claude/skills/animation`, `.cursor/skills/animation/scripts/check-animation.mjs`, or `.claude/skills/animation/scripts/check-animation.mjs`, execute `node "<skill-folder-path>/scripts/check-animation.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/animation/scripts/check-animation.mjs --strict` to verify all baseline gates pass before finalizing.
 

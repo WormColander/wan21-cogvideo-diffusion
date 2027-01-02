@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (wan-2-1-video-gen, cogvideox-inference, comfyui-video-workflow, ai-video-gen-kit, video).",
+  "description": "Production AI coding agent skills and workspace verification rules (ai-video-gen-kit, animation, cogvideox-inference, comfyui-video-workflow, remotion).",
   "scripts": {
-    "check": "node skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json",
-    "check:strict": "node skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --strict",
-    "test": "node skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json"
+    "postinstall": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "prepare": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "check": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "check:strict": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --strict",
+    "test": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json"
   }
 }

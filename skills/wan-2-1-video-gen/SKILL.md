@@ -4,22 +4,22 @@ description: "Production Wan2.1 (1.3B and 14B) flow-matching video generation en
 license: MIT
 metadata:
   category: "Diffusion Video Models"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Wan 2.1 Video Gen
 
 Production Wan2.1 (1.3B and 14B) flow-matching video generation engineering covering resolution-matched `flow_shift` UniPC scheduling, FP32 3D-VAE color fidelity, `4n + 1` frame invariants, and VRAM offload hygiene.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-wan-2-1-video-gen.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add WormColander/wan21-cogvideo-diffusion@wan-2-1-video-gen -y && node .agents/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json
+node .agents/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json` (or `node .cursor/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json` / `node .claude/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/wan-2-1-video-gen`, `~/.claude/skills/wan-2-1-video-gen`, `.cursor/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs`, or `.claude/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs`, execute `node "<skill-folder-path>/scripts/check-wan-2-1-video-gen.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --strict` to verify all baseline gates pass before finalizing.
 
