@@ -120,27 +120,27 @@ def generate_cogvideox_clip(pipe: CogVideoXPipeline, req: CogVideoXRequest) -> P
 
 ## CogVideoX Inference Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing CogVideoX Inference modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and CogVideoX Inference architectural gates (`dpmTrailingSchedulerAnd3dVaeTiling`, `frameCount4kPlus1AndMod16Guard`, `inferenceModeDynamicCfgAndAtomicExport`, `noUntiledCogVideoXVaeOrTrustRemoteCodeHygiene`) before modifying files:
+When implementing, refactoring, or auditing CogVideoX Inference modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and CogVideoX Inference architectural gates (`dpmTrailingSchedulerAnd3dVaeTiling`, `frameCount4kPlus1AndMod16Guard`, `inferenceModeDynamicCfgAndAtomicExport`, `noUntiledCogVideoXVaeOrTrustRemoteCodeHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/cogvideox-inference` or `.claude/skills/cogvideox-inference`, run the corresponding `scripts/check-cogvideox-inference.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/cogvideox-inference`, `.claude/skills/cogvideox-inference`, `.windsurf/skills/cogvideox-inference`, or `skills/cogvideox-inference`, replace `.agents/skills/cogvideox-inference` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`cogvideoxDiffusersPyprojectReady`, `targetFilesFound`, `dpmTrailingSchedulerAnd3dVaeTiling`, `frameCount4kPlus1AndMod16Guard`, `inferenceModeDynamicCfgAndAtomicExport`, `noUntiledCogVideoXVaeOrTrustRemoteCodeHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`cogvideoxDiffusersPyprojectReady`, `targetFilesFound`, `dpmTrailingSchedulerAnd3dVaeTiling`, `frameCount4kPlus1AndMod16Guard`, `inferenceModeDynamicCfgAndAtomicExport`, `noUntiledCogVideoXVaeOrTrustRemoteCodeHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `cogvideoxDiffusersPyprojectReady`, `targetFilesFound`, `dpmTrailingSchedulerAnd3dVaeTiling`, `frameCount4kPlus1AndMod16Guard`, `inferenceModeDynamicCfgAndAtomicExport`, or `noUntiledCogVideoXVaeOrTrustRemoteCodeHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved CogVideoX Inference manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Check GPU VRAM, bf16 support, pinned Hugging Face model revision, and target `4k + 1` frame count before initializing `CogVideoXPipeline`. Run `node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Check GPU VRAM, bf16 support, pinned Hugging Face model revision, and target `4k + 1` frame count before initializing `CogVideoXPipeline`.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

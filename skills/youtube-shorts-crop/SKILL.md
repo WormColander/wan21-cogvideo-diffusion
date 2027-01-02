@@ -52,7 +52,7 @@ Apply this skill when working on tasks involving:
 from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
-import proc_runner
+import subprocess
 
 @dataclass(frozen=True)
 class TrackSample:
@@ -111,32 +111,32 @@ def render_vertical_short(source: Path, dest: Path, samples: list[TrackSample], 
         "-c:v", "libx264", "-crf", "18", "-preset", "medium",
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", str(dest),
     ]
-    proc_runner.run(cmd, check=True, timeout=600)
+    subprocess.run(cmd, check=True, timeout=600)
 ```
 
 ## YouTube Shorts Crop Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing YouTube Shorts Crop modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and YouTube Shorts Crop architectural gates (`evenInteger9x16CropGeometry`, `deadbandEmaAndSceneCutReset`, `lanczos1080x1920FaststartEncode`, `noOddPixelCropOrShellTrueHygiene`) before modifying files:
+When implementing, refactoring, or auditing YouTube Shorts Crop modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and YouTube Shorts Crop architectural gates (`evenInteger9x16CropGeometry`, `deadbandEmaAndSceneCutReset`, `lanczos1080x1920FaststartEncode`, `noOddPixelCropOrShellTrueHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/youtube-shorts-crop` or `.claude/skills/youtube-shorts-crop`, run the corresponding `scripts/check-youtube-shorts-crop.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/youtube-shorts-crop`, `.claude/skills/youtube-shorts-crop`, `.windsurf/skills/youtube-shorts-crop`, or `skills/youtube-shorts-crop`, replace `.agents/skills/youtube-shorts-crop` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`shortsReframerPyprojectReady`, `targetFilesFound`, `evenInteger9x16CropGeometry`, `deadbandEmaAndSceneCutReset`, `lanczos1080x1920FaststartEncode`, `noOddPixelCropOrShellTrueHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`shortsReframerPyprojectReady`, `targetFilesFound`, `evenInteger9x16CropGeometry`, `deadbandEmaAndSceneCutReset`, `lanczos1080x1920FaststartEncode`, `noOddPixelCropOrShellTrueHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `shortsReframerPyprojectReady`, `targetFilesFound`, `evenInteger9x16CropGeometry`, `deadbandEmaAndSceneCutReset`, `lanczos1080x1920FaststartEncode`, or `noOddPixelCropOrShellTrueHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved YouTube Shorts Crop manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect source aspect ratio, shot cut timestamps, and speaker bounding-box tracks before tuning deadband and pan-speed limits. Run `node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect source aspect ratio, shot cut timestamps, and speaker bounding-box tracks before tuning deadband and pan-speed limits.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

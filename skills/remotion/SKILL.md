@@ -119,27 +119,27 @@ export const MetricCardComposition: React.FC<MetricCardProps> = ({ beats, voiceo
 
 ## Remotion Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Remotion modules, use the bundled read-only workspace inspector to inspect `remotion.config.ts`, `package.json`, `tsconfig.json`, target `*.tsx, *.ts` files, and Remotion architectural gates (`calculateMetadataDurationCap`, `frameDrivenSpringAndClampedInterpolate`, `premountedSequenceAndStaticFileAudio`, `noCssTransitionOrSetIntervalInRemotionHygiene`) before modifying files:
+When implementing, refactoring, or auditing Remotion modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `remotion.config.ts`, `package.json`, `tsconfig.json`, target `*.tsx, *.ts` files, and Remotion architectural gates (`calculateMetadataDurationCap`, `frameDrivenSpringAndClampedInterpolate`, `premountedSequenceAndStaticFileAudio`, `noCssTransitionOrSetIntervalInRemotionHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/remotion/scripts/check-remotion.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/remotion` or `.claude/skills/remotion`, run the corresponding `scripts/check-remotion.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/remotion`, `.claude/skills/remotion`, `.windsurf/skills/remotion`, or `skills/remotion`, replace `.agents/skills/remotion` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`remotionPackageConfigReady`, `targetFilesFound`, `calculateMetadataDurationCap`, `frameDrivenSpringAndClampedInterpolate`, `premountedSequenceAndStaticFileAudio`, `noCssTransitionOrSetIntervalInRemotionHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`remotionPackageConfigReady`, `targetFilesFound`, `calculateMetadataDurationCap`, `frameDrivenSpringAndClampedInterpolate`, `premountedSequenceAndStaticFileAudio`, `noCssTransitionOrSetIntervalInRemotionHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `remotionPackageConfigReady`, `targetFilesFound`, `calculateMetadataDurationCap`, `frameDrivenSpringAndClampedInterpolate`, `premountedSequenceAndStaticFileAudio`, or `noCssTransitionOrSetIntervalInRemotionHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Remotion manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `remotion.config.ts`, composition `fps`/`width`/`height` contracts, and `<Sequence>` frame math before editing visual layers. Run `node .agents/skills/remotion/scripts/check-remotion.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/remotion/scripts/check-remotion.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `remotion.config.ts`, composition `fps`/`width`/`height` contracts, and `<Sequence>` frame math before editing visual layers.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/remotion/scripts/check-remotion.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/remotion/scripts/check-remotion.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
