@@ -1,6 +1,6 @@
 ---
 name: video
-description: "Production FFmpeg video transcoding and streaming packaging covering GOP-aligned ABR ladders, explicit BT.709 color-space signaling, EBU R128 loudness normalization, and fragmented MP4 HLS output."
+description: "Production FFmpeg video transcoding and streaming packaging covering GOP-aligned ABR ladders, explicit BT.709 color-space signaling, EBU R128 loudness normalization, and fragmented MP4 HLS output (run `node .agents/skills/video/scripts/check-video.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Video Generation And Editing"

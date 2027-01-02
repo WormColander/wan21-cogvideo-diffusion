@@ -1,6 +1,6 @@
 ---
 name: wan-2-1-video-gen
-description: "Production Wan2.1 (1.3B and 14B) flow-matching video generation engineering covering resolution-matched `flow_shift` UniPC scheduling, FP32 3D-VAE color fidelity, `4n + 1` frame invariants, and VRAM offload hygiene."
+description: "Production Wan2.1 (1.3B and 14B) flow-matching video generation engineering covering resolution-matched `flow_shift` UniPC scheduling, FP32 3D-VAE color fidelity, `4n + 1` frame invariants, and VRAM offload hygiene (run `node .agents/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Diffusion Video Models"

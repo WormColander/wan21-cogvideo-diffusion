@@ -1,6 +1,6 @@
 ---
 name: remotion
-description: "Production Remotion programmatic video engineering covering deterministic frame-driven motion, clamped spring interpolation, dynamic `calculateMetadata` duration sizing, and zero-flicker asset preloading."
+description: "Production Remotion programmatic video engineering covering deterministic frame-driven motion, clamped spring interpolation, dynamic `calculateMetadata` duration sizing, and zero-flicker asset preloading (run `node .agents/skills/remotion/scripts/check-remotion.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Programmatic Video Rendering"

@@ -1,6 +1,6 @@
 ---
 name: youtube-shorts-crop
-description: "Production 16:9-to-9:16 vertical video reframing for YouTube Shorts, Reels, and TikTok covering hysteresis-smoothed active-speaker tracking, velocity-clamped panning, even-pixel crop bounds, and UI safe zones."
+description: "Production 16:9-to-9:16 vertical video reframing for YouTube Shorts, Reels, and TikTok covering hysteresis-smoothed active-speaker tracking, velocity-clamped panning, even-pixel crop bounds, and UI safe zones (run `node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Short Form Video Pipelines"

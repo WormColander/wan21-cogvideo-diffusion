@@ -1,6 +1,6 @@
 ---
 name: whisper-auto-captions
-description: "Production automatic speech captioning using Faster-Whisper Silero VAD, word-level timestamp alignment, mobile-safe line-wrap grouping, ASS override sanitization, and karaoke `\\kf` subtitle generation."
+description: "Production automatic speech captioning using Faster-Whisper Silero VAD, word-level timestamp alignment, mobile-safe line-wrap grouping, ASS override sanitization, and karaoke `\\kf` subtitle generation (run `node .agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"

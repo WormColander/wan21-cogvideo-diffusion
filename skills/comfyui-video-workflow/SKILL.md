@@ -1,6 +1,6 @@
 ---
 name: comfyui-video-workflow
-description: "Production headless ComfyUI video generation workflows using strict API-format JSON graphs, pinned checkpoint/sampler seeds, VRAM-safe `VAEDecodeTiled`, and deterministic VideoHelperSuite MP4 assembly."
+description: "Production headless ComfyUI video generation workflows using strict API-format JSON graphs, pinned checkpoint/sampler seeds, VRAM-safe `VAEDecodeTiled`, and deterministic VideoHelperSuite MP4 assembly (run `node .agents/skills/comfyui-video-workflow/scripts/check-comfyui-video-workflow.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Diffusion Video Models"

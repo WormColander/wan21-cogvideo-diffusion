@@ -1,6 +1,6 @@
 ---
 name: cogvideox-inference
-description: "Production CogVideoX text-to-video and image-to-video inference engineering covering `4k + 1` frame-count invariants, `bfloat16` precision, `CogVideoXDPMScheduler`, 3D-VAE tiling/slicing, and deterministic CUDA teardown."
+description: "Production CogVideoX text-to-video and image-to-video inference engineering covering `4k + 1` frame-count invariants, `bfloat16` precision, `CogVideoXDPMScheduler`, 3D-VAE tiling/slicing, and deterministic CUDA teardown (run `node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Diffusion Video Models"

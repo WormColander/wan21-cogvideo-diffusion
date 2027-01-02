@@ -1,6 +1,6 @@
 ---
 name: animation
-description: "Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, physics-calibrated `linear()` spring curves, scroll-driven timelines, and reduced-motion accessibility."
+description: "Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, physics-calibrated `linear()` spring curves, scroll-driven timelines, and reduced-motion accessibility (run `node .agents/skills/animation/scripts/check-animation.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Motion And Animation"
