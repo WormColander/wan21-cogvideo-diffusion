@@ -1,6 +1,6 @@
 ---
 name: animation
-description: "Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, physics-calibrated `linear()` spring curves, scroll-driven timelines, and reduced-motion accessibility (run `node .agents/skills/animation/scripts/check-animation.mjs --json` first to inspect workspace baseline)"
+description: "Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, physics-calibrated `linear()` spring curves, scroll-driven timelines, and reduced-motion accessibility."
 license: MIT
 metadata:
   category: "Motion And Animation"
@@ -11,15 +11,19 @@ metadata:
 
 Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, physics-calibrated `linear()` spring curves, scroll-driven timelines, and reduced-motion accessibility.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-animation.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add WormColander/wan21-cogvideo-diffusion@animation -y && node .agents/skills/animation/scripts/check-animation.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/animation/scripts/check-animation.mjs`, `.cursor/skills/animation/scripts/check-animation.mjs`, or `.claude/skills/animation/scripts/check-animation.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/animation/scripts/check-animation.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/animation/scripts/check-animation.mjs --json` or `node .cursor/skills/animation/scripts/check-animation.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-animation.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

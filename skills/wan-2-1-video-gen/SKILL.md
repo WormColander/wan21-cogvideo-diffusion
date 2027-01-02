@@ -1,6 +1,6 @@
 ---
 name: wan-2-1-video-gen
-description: "Production Wan2.1 (1.3B and 14B) flow-matching video generation engineering covering resolution-matched `flow_shift` UniPC scheduling, FP32 3D-VAE color fidelity, `4n + 1` frame invariants, and VRAM offload hygiene (run `node .agents/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json` first to inspect workspace baseline)"
+description: "Production Wan2.1 (1.3B and 14B) flow-matching video generation engineering covering resolution-matched `flow_shift` UniPC scheduling, FP32 3D-VAE color fidelity, `4n + 1` frame invariants, and VRAM offload hygiene."
 license: MIT
 metadata:
   category: "Diffusion Video Models"
@@ -11,15 +11,19 @@ metadata:
 
 Production Wan2.1 (1.3B and 14B) flow-matching video generation engineering covering resolution-matched `flow_shift` UniPC scheduling, FP32 3D-VAE color fidelity, `4n + 1` frame invariants, and VRAM offload hygiene.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-wan-2-1-video-gen.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add WormColander/wan21-cogvideo-diffusion@wan-2-1-video-gen -y && node .agents/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs`, `.cursor/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs`, or `.claude/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json` or `node .cursor/skills/wan-2-1-video-gen/scripts/check-wan-2-1-video-gen.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-wan-2-1-video-gen.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

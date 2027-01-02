@@ -1,6 +1,6 @@
 ---
 name: video
-description: "Production FFmpeg video transcoding and streaming packaging covering GOP-aligned ABR ladders, explicit BT.709 color-space signaling, EBU R128 loudness normalization, and fragmented MP4 HLS output (run `node .agents/skills/video/scripts/check-video.mjs --json` first to inspect workspace baseline)"
+description: "Production FFmpeg video transcoding and streaming packaging covering GOP-aligned ABR ladders, explicit BT.709 color-space signaling, EBU R128 loudness normalization, and fragmented MP4 HLS output."
 license: MIT
 metadata:
   category: "Video Generation And Editing"
@@ -11,15 +11,19 @@ metadata:
 
 Production FFmpeg video transcoding and streaming packaging covering GOP-aligned ABR ladders, explicit BT.709 color-space signaling, EBU R128 loudness normalization, and fragmented MP4 HLS output.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-video.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add WormColander/wan21-cogvideo-diffusion@video -y && node .agents/skills/video/scripts/check-video.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/video/scripts/check-video.mjs`, `.cursor/skills/video/scripts/check-video.mjs`, or `.claude/skills/video/scripts/check-video.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/video/scripts/check-video.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/video/scripts/check-video.mjs --json` or `node .cursor/skills/video/scripts/check-video.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-video.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

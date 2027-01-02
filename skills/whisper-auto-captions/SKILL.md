@@ -1,6 +1,6 @@
 ---
 name: whisper-auto-captions
-description: "Production automatic speech captioning using Faster-Whisper Silero VAD, word-level timestamp alignment, mobile-safe line-wrap grouping, ASS override sanitization, and karaoke `\\kf` subtitle generation (run `node .agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json` first to inspect workspace baseline)"
+description: "Production automatic speech captioning using Faster-Whisper Silero VAD, word-level timestamp alignment, mobile-safe line-wrap grouping, ASS override sanitization, and karaoke `\\kf` subtitle generation."
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"
@@ -11,15 +11,19 @@ metadata:
 
 Production automatic speech captioning using Faster-Whisper Silero VAD, word-level timestamp alignment, mobile-safe line-wrap grouping, ASS override sanitization, and karaoke `\kf` subtitle generation.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-whisper-auto-captions.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add WormColander/wan21-cogvideo-diffusion@whisper-auto-captions -y && node .agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs`, `.cursor/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs`, or `.claude/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json` or `node .cursor/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-whisper-auto-captions.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: cogvideox-inference
-description: "Production CogVideoX text-to-video and image-to-video inference engineering covering `4k + 1` frame-count invariants, `bfloat16` precision, `CogVideoXDPMScheduler`, 3D-VAE tiling/slicing, and deterministic CUDA teardown (run `node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json` first to inspect workspace baseline)"
+description: "Production CogVideoX text-to-video and image-to-video inference engineering covering `4k + 1` frame-count invariants, `bfloat16` precision, `CogVideoXDPMScheduler`, 3D-VAE tiling/slicing, and deterministic CUDA teardown."
 license: MIT
 metadata:
   category: "Diffusion Video Models"
@@ -11,15 +11,19 @@ metadata:
 
 Production CogVideoX text-to-video and image-to-video inference engineering covering `4k + 1` frame-count invariants, `bfloat16` precision, `CogVideoXDPMScheduler`, 3D-VAE tiling/slicing, and deterministic CUDA teardown.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cogvideox-inference.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add WormColander/wan21-cogvideo-diffusion@cogvideox-inference -y && node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`, `.cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`, or `.claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json` or `node .cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cogvideox-inference.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

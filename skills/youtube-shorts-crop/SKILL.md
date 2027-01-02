@@ -1,6 +1,6 @@
 ---
 name: youtube-shorts-crop
-description: "Production 16:9-to-9:16 vertical video reframing for YouTube Shorts, Reels, and TikTok covering hysteresis-smoothed active-speaker tracking, velocity-clamped panning, even-pixel crop bounds, and UI safe zones (run `node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json` first to inspect workspace baseline)"
+description: "Production 16:9-to-9:16 vertical video reframing for YouTube Shorts, Reels, and TikTok covering hysteresis-smoothed active-speaker tracking, velocity-clamped panning, even-pixel crop bounds, and UI safe zones."
 license: MIT
 metadata:
   category: "Short Form Video Pipelines"
@@ -11,15 +11,19 @@ metadata:
 
 Production 16:9-to-9:16 vertical video reframing for YouTube Shorts, Reels, and TikTok covering hysteresis-smoothed active-speaker tracking, velocity-clamped panning, even-pixel crop bounds, and UI safe zones.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-youtube-shorts-crop.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add WormColander/wan21-cogvideo-diffusion@youtube-shorts-crop -y && node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs`, `.cursor/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs`, or `.claude/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json` or `node .cursor/skills/youtube-shorts-crop/scripts/check-youtube-shorts-crop.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-youtube-shorts-crop.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

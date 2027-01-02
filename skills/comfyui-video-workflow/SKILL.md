@@ -1,6 +1,6 @@
 ---
 name: comfyui-video-workflow
-description: "Production headless ComfyUI video generation workflows using strict API-format JSON graphs, pinned checkpoint/sampler seeds, VRAM-safe `VAEDecodeTiled`, and deterministic VideoHelperSuite MP4 assembly (run `node .agents/skills/comfyui-video-workflow/scripts/check-comfyui-video-workflow.mjs --json` first to inspect workspace baseline)"
+description: "Production headless ComfyUI video generation workflows using strict API-format JSON graphs, pinned checkpoint/sampler seeds, VRAM-safe `VAEDecodeTiled`, and deterministic VideoHelperSuite MP4 assembly."
 license: MIT
 metadata:
   category: "Diffusion Video Models"
@@ -11,15 +11,19 @@ metadata:
 
 Production headless ComfyUI video generation workflows using strict API-format JSON graphs, pinned checkpoint/sampler seeds, VRAM-safe `VAEDecodeTiled`, and deterministic VideoHelperSuite MP4 assembly.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-comfyui-video-workflow.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add WormColander/wan21-cogvideo-diffusion@comfyui-video-workflow -y && node .agents/skills/comfyui-video-workflow/scripts/check-comfyui-video-workflow.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/comfyui-video-workflow/scripts/check-comfyui-video-workflow.mjs`, `.cursor/skills/comfyui-video-workflow/scripts/check-comfyui-video-workflow.mjs`, or `.claude/skills/comfyui-video-workflow/scripts/check-comfyui-video-workflow.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/comfyui-video-workflow/scripts/check-comfyui-video-workflow.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/comfyui-video-workflow/scripts/check-comfyui-video-workflow.mjs --json` or `node .cursor/skills/comfyui-video-workflow/scripts/check-comfyui-video-workflow.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-comfyui-video-workflow.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
