@@ -4,7 +4,7 @@
 // Repository Baseline Suite: WormColander/wan21-cogvideo-diffusion (edition 7f10446dd972)
 import fs from 'node:fs';
 import path from 'node:path';
-import strictest from '@tsconfig/strictest';
+import minimist from 'minimist';
 
 const SKILL_SLUG = "wan-2-1-video-gen";
 const SKILL_TITLE = "Wan 2.1 Video Gen";
@@ -26,28 +26,14 @@ const WAN_FRAME4N_PLUS1_AND16_FPS_ATOMIC_EXPORT_RE = /\(\s*job\.num_frames\s*-\s
 const NO_FP16_AUTOENCODER_KL_WAN_PRECISION_LOSS_HYGIENE_ANTI_RE = /AutoencoderKLWan\.from_pretrained\([^)]*torch_dtype\s*=\s*torch\.(?:float16|bfloat16)\b/;
 
 function parseArgs(argv) {
-  let json = false;
-  let strict = false;
-  let schema = false;
-  let cwd = process.cwd();
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--json') {
-      json = true;
-    } else if (arg === '--strict') {
-      strict = true;
-    } else if (arg === '--schema') {
-      schema = true;
-    } else if (arg === '--cwd' && i + 1 < argv.length) {
-      cwd = path.resolve(argv[i + 1]);
-      i += 1;
-    } else if (arg.startsWith('--cwd=')) {
-      cwd = path.resolve(arg.slice('--cwd='.length));
-    } else if (!arg.startsWith('-')) {
-      cwd = path.resolve(arg);
-    }
-  }
-  return { json, strict, schema, cwd };
+  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
+  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
+  return {
+    json: Boolean(parsed.json),
+    strict: Boolean(parsed.strict),
+    schema: Boolean(parsed.schema),
+    cwd: path.resolve(String(rawCwd)),
+  };
 }
 
 function resolveWorkspaceRoot(inputDir) {
@@ -195,7 +181,7 @@ function emitHuman(summaryLine, recommendations) {
   }
 }
 
-async function runCheck() {
+function runCheck() {
   const opts = parseArgs(process.argv.slice(2));
   const realCwd = resolveWorkspaceRoot(opts.cwd);
 
@@ -355,8 +341,7 @@ async function runCheck() {
 }
 
 try {
-  await runCheck();
-  try { await strictest.resolveTsConfigMatrix(); } catch {}
+  runCheck();
 } catch (err) {
   const message = err instanceof Error ? err.message : String(err);
   process.stderr.write(`${SCRIPT_NAME} error: ${message}\n`);

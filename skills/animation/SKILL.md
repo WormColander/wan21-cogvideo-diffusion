@@ -4,7 +4,7 @@ description: "Production UI and motion-graphics animation engineering enforcing 
 license: MIT
 metadata:
   category: "Motion And Animation"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Animation

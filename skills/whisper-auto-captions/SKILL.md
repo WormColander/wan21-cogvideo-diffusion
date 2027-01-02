@@ -4,7 +4,7 @@ description: "Production automatic speech captioning using Faster-Whisper Silero
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Whisper Auto Captions

@@ -4,7 +4,7 @@ description: "Production CogVideoX text-to-video and image-to-video inference en
 license: MIT
 metadata:
   category: "Diffusion Video Models"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # CogVideoX Inference

@@ -4,7 +4,7 @@ description: "Production headless ComfyUI video generation workflows using stric
 license: MIT
 metadata:
   category: "Diffusion Video Models"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # ComfyUI Video Workflow

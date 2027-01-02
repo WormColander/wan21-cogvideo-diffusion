@@ -4,7 +4,7 @@ description: "Production FFmpeg video transcoding and streaming packaging coveri
 license: MIT
 metadata:
   category: "Video Generation And Editing"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Video

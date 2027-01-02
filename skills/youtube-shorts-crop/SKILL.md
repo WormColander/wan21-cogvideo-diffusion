@@ -4,7 +4,7 @@ description: "Production 16:9-to-9:16 vertical video reframing for YouTube Short
 license: MIT
 metadata:
   category: "Short Form Video Pipelines"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # YouTube Shorts Crop

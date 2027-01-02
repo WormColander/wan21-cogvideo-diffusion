@@ -4,7 +4,7 @@ description: "Production Wan2.1 (1.3B and 14B) flow-matching video generation en
 license: MIT
 metadata:
   category: "Diffusion Video Models"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Wan 2.1 Video Gen
