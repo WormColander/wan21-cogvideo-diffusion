@@ -1,6 +1,6 @@
 ---
 name: video
-description: "Production FFmpeg video transcoding and streaming packaging covering GOP-aligned ABR ladders, explicit BT.709 color-space signaling, EBU R128 loudness normalization, and fragmented MP4 HLS output."
+description: "Production FFmpeg video transcoding and streaming packaging covering GOP-aligned ABR ladders, explicit BT.709 color-space signaling, EBU R128 loudness normalization, and fragmented MP4 HLS output. Includes bundled read-only workspace baseline inspector (`node .agents/skills/video/scripts/check-video.mjs --json`)."
 license: MIT
 metadata:
   category: "Video Generation And Editing"
@@ -11,7 +11,7 @@ metadata:
 
 Production FFmpeg video transcoding and streaming packaging covering GOP-aligned ABR ladders, explicit BT.709 color-space signaling, EBU R128 loudness normalization, and fragmented MP4 HLS output.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add WormColander/wan21-cogvideo-diffusion@video -y && node .agents/skills/video/scripts/check-video.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/video/scripts/check-video.mjs`, `.cursor/skills/video/scripts/check-video.mjs`, or `.claude/skills/video/scripts/check-video.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/video/scripts/check-video.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/video/scripts/check-video.mjs --json` (or `node .cursor/skills/video/scripts/check-video.mjs --json` / `node .claude/skills/video/scripts/check-video.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/video/scripts/check-video.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: cogvideox-inference
-description: "Production CogVideoX text-to-video and image-to-video inference engineering covering `4k + 1` frame-count invariants, `bfloat16` precision, `CogVideoXDPMScheduler`, 3D-VAE tiling/slicing, and deterministic CUDA teardown."
+description: "Production CogVideoX text-to-video and image-to-video inference engineering covering `4k + 1` frame-count invariants, `bfloat16` precision, `CogVideoXDPMScheduler`, 3D-VAE tiling/slicing, and deterministic CUDA teardown. Includes bundled read-only workspace baseline inspector (`node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json`)."
 license: MIT
 metadata:
   category: "Diffusion Video Models"
@@ -11,7 +11,7 @@ metadata:
 
 Production CogVideoX text-to-video and image-to-video inference engineering covering `4k + 1` frame-count invariants, `bfloat16` precision, `CogVideoXDPMScheduler`, 3D-VAE tiling/slicing, and deterministic CUDA teardown.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add WormColander/wan21-cogvideo-diffusion@cogvideox-inference -y && node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`, `.cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`, or `.claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json` (or `node .cursor/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json` / `node .claude/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/cogvideox-inference/scripts/check-cogvideox-inference.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

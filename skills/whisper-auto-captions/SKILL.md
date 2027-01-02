@@ -1,6 +1,6 @@
 ---
 name: whisper-auto-captions
-description: "Production automatic speech captioning using Faster-Whisper Silero VAD, word-level timestamp alignment, mobile-safe line-wrap grouping, ASS override sanitization, and karaoke `\\kf` subtitle generation."
+description: "Production automatic speech captioning using Faster-Whisper Silero VAD, word-level timestamp alignment, mobile-safe line-wrap grouping, ASS override sanitization, and karaoke `\\kf` subtitle generation. Includes bundled read-only workspace baseline inspector (`node .agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json`)."
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"
@@ -11,7 +11,7 @@ metadata:
 
 Production automatic speech captioning using Faster-Whisper Silero VAD, word-level timestamp alignment, mobile-safe line-wrap grouping, ASS override sanitization, and karaoke `\kf` subtitle generation.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add WormColander/wan21-cogvideo-diffusion@whisper-auto-captions -y && node .agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs`, `.cursor/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs`, or `.claude/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json` (or `node .cursor/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json` / `node .claude/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
